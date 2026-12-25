@@ -18,6 +18,12 @@
                 <span>Add new Repository</span>
             </button>
             <br/>
+            <label class="checkboxContainer">
+                <input is="emby-checkbox" type="checkbox" id="chkReplaceAllImagesOnNextRun"/>
+                <span>Refresh all studio images on next task run</span>
+            </label>
+            <div class="fieldDescription">The next run of the "Refresh studio artwork" scheduled task applies the downloaded artwork to every studio again, even if there is no new artwork. Images you uploaded yourself are kept.</div>
+            <br/>
             <button id="saveConfig" is="emby-button" type="submit" class="raised button-submit block">
                 <span>Save</span>
             </button>
