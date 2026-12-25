@@ -13,7 +13,7 @@ namespace Jellyfin.Plugin.Artwork
     /// </summary>
     public class ArtworkPlugin : BasePlugin<PluginConfiguration>, IHasWebPages
     {
-        private readonly Guid _id = new ("7871D3B1-F1B9-4318-9C27-F35998FFBBCC");
+        private readonly Guid _id = new("7871D3B1-F1B9-4318-9C27-F35998FFBBCC");
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ArtworkPlugin"/> class.
