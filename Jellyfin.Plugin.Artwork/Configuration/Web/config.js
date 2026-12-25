@@ -6,6 +6,7 @@
         template: document.querySelector("#template-repository"),
         btnAddRepo: document.querySelector("#btnAddRepo"),
         btnSave: document.querySelector("#saveConfig"),
+        chkReplaceAllImages: document.querySelector("#chkReplaceAllImagesOnNextRun"),
         addRepo: function (config) {
             const template = Artwork.template.cloneNode(true).content;
 
@@ -19,7 +20,8 @@
             Dashboard.showLoadingMsg();
 
             const config = {
-                ArtworkRepos: []
+                ArtworkRepos: [],
+                ReplaceAllImagesOnNextRun: Artwork.chkReplaceAllImages.checked
             };
 
             const configs = document.querySelectorAll("[data-id=repo-config]");
@@ -48,6 +50,8 @@
                     for (let i = 0; i < config.ArtworkRepos.length; i++) {
                         Artwork.addRepo(config.ArtworkRepos[i]);
                     }
+
+                    Artwork.chkReplaceAllImages.checked = config.ReplaceAllImagesOnNextRun;
                 })
                 .catch(function (error) {
                     console.error(error);

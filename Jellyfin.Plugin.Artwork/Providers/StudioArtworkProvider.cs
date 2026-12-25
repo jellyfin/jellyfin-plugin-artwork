@@ -14,7 +14,7 @@ namespace Jellyfin.Plugin.Artwork.Providers
     /// <summary>
     /// Studio artwork provider.
     /// </summary>
-    public class StudioArtworkProvider : IRemoteImageProvider
+    public class StudioArtworkProvider : IRemoteImageProvider, IHasOrder
     {
         private readonly IHttpClientFactory _httpClientFactory;
         private readonly IRepositoryCache _repositoryCache;
@@ -35,6 +35,11 @@ namespace Jellyfin.Plugin.Artwork.Providers
         /// <inheritdoc />
         public string Name
             => "Studio Artwork Provider";
+
+        /// <inheritdoc />
+        /// <remarks>Configured repositories go before the artwork bundle.</remarks>
+        public int Order
+            => 0;
 
         /// <inheritdoc />
         public bool Supports(BaseItem item)

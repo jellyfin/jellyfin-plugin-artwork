@@ -15,5 +15,11 @@ namespace Jellyfin.Plugin.Artwork.Configuration
         /// </summary>
         [SuppressMessage(category: "Performance", checkId: "CA1819", Target = "ArtworkRepos", Justification = "Xml Serializer doesn't support IReadOnlyList")]
         public ArtworkRepo[] ArtworkRepos { get; set; } = Array.Empty<ArtworkRepo>();
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the next run of the studio artwork task refreshes all studio images,
+        /// even if the local artwork bundle is already up to date. Cleared once the refresh is done.
+        /// </summary>
+        public bool ReplaceAllImagesOnNextRun { get; set; }
     }
 }
